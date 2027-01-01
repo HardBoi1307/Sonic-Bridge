@@ -1,7 +1,9 @@
 # Compiled binaries, build outputs, and release archives (distributed via GitHub Releases)
 SonicBridge
 SonicBridge-v*-Linux-x86_64/
+SonicBridge-v*-Windows-x86_64/
 Mac Version/
+Windows Version/
 target/
 dist/
 *.tar.gz

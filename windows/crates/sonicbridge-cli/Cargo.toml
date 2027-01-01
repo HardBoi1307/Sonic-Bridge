@@ -1,0 +1,18 @@
+[package]
+name = "sonicbridge-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "sonicbridge-engine"
+path = "src/main.rs"
+
+
+[dependencies]
+audio-engine = { path = "../audio-engine" }
+audio-dsp = { path = "../audio-dsp" }
+audio-bridge = { path = "../audio-bridge" }
+audio-storage = { path = "../audio-storage" }
+serde.workspace = true
+serde_json.workspace = true
