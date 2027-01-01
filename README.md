@@ -77,7 +77,7 @@ Outputs are generated in `macos/dist/macos/`. See [`macos/MACOS_BUILD_AND_RELEAS
 
 #### Option B: Build via GitHub Actions
 
-A macOS build workflow is provided at [`macos/.github/workflows/build-macos.yml`](macos/.github/workflows/build-macos.yml) to produce Universal, Apple Silicon (`arm64`), and Intel (`x86_64`) `.dmg` and `.zip` builds without needing a local Mac.
+A macOS build workflow is provided at [`.github/workflows/build-macos.yml`](.github/workflows/build-macos.yml) to produce Universal, Apple Silicon (`arm64`), and Intel (`x86_64`) `.dmg` and `.zip` builds and attach them directly to GitHub Releases without needing a local Mac.
 
 #### First-Launch Note (Ad-Hoc Signed Builds)
 

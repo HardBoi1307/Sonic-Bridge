@@ -6,10 +6,14 @@ on:
       - 'v*'
   workflow_dispatch:
     inputs:
-      version:
-        description: 'Release version tag (e.g. 9.3.0)'
+      release_tag:
+        description: 'GitHub Release tag to attach macOS binaries to'
         required: false
-        default: '9.3.0'
+        default: 'v9.3'
+      version:
+        description: 'Version label for macOS package filenames (e.g. 9.3)'
+        required: false
+        default: '9.3'
 
 permissions:
   contents: write
@@ -18,6 +22,9 @@ jobs:
   build-macos:
     name: macOS Universal + Apple Silicon + Intel
     runs-on: macos-14
+    defaults:
+      run:
+        working-directory: macos
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -29,18 +36,23 @@ jobs:
 
       - name: Cache Cargo dependencies
         uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: macos
 
       - name: Run workspace unit tests
         run: cargo test --workspace
 
-      - name: Determine release version
+      - name: Determine release tag and version
         id: ver
         run: |
           if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            TAG="${GITHUB_REF_NAME}"
             VER="${GITHUB_REF_NAME#v}"
           else
-            VER="${{ github.event.inputs.version || '9.3.0' }}"
+            TAG="${{ github.event.inputs.release_tag || 'v9.3' }}"
+            VER="${{ github.event.inputs.version || '9.3' }}"
           fi
+          echo "release_tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "version=${VER}" >> "$GITHUB_OUTPUT"
 
       - name: Build Apple Silicon (arm64) DMG & ZIP
@@ -59,13 +71,14 @@ jobs:
         with:
           name: SonicBridge-macOS-v${{ steps.ver.outputs.version }}
           path: |
-            dist/macos/*.dmg
-            dist/macos/*.zip
+            macos/dist/macos/*.dmg
+            macos/dist/macos/*.zip
 
-      - name: Attach macOS installers to GitHub Release (on v* tag)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Attach macOS installers to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.ver.outputs.release_tag }}
+          fail_on_unmatched_files: true
           files: |
-            dist/macos/*.dmg
-            dist/macos/*.zip
+            macos/dist/macos/*.dmg
+            macos/dist/macos/*.zip
