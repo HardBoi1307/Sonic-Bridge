@@ -1,9 +1,14 @@
-# Compiled binaries and release archives (distributed via GitHub Releases)
+# Compiled binaries, build outputs, and release archives (distributed via GitHub Releases)
 SonicBridge
 SonicBridge-v*-Linux-x86_64/
+Mac Version/
+target/
+dist/
 *.tar.gz
 *.tar.xz
 *.zip
+*.dmg
+*.app
 *.AppImage
 *.deb
 *.rpm
