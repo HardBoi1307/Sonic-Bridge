@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=SonicBridge
+Comment=Audio Manager, Multi-Output Router & Hardware Port Retasking
+Exec=SonicBridge
+Icon=sonicbridge
+Terminal=false
+Categories=AudioVideo;Audio;Mixer;Settings;
+StartupWMClass=sonicbridge

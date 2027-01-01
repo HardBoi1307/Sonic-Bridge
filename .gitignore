@@ -1,0 +1,27 @@
+# Compiled binaries and release archives (distributed via GitHub Releases)
+SonicBridge
+SonicBridge-v*-Linux-x86_64/
+*.tar.gz
+*.tar.xz
+*.zip
+*.AppImage
+*.deb
+*.rpm
+*.exe
+
+# Local environment, secrets, and personal files
+.env
+.env.*
+*.key
+*.pem
+*.token
+*.log
+*.bak
+*.swp
+*~
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
